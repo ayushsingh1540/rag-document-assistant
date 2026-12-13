@@ -8,11 +8,13 @@
 
 ### Try it in a minute
 
-Open the reading desk and choose **Rollback criteria**. The matching passage opens with its document title and passage number. Deselect *Release handbook* and repeat the search to see how changing the collection affects the results. You can also add a TXT or Markdown file and search it in the same tab.
+Choose **Try a sample PDF**. Ask who signs the final release checklist. Folio answers **Mira Patel**, highlights her name in the original passage and links to **page 2** of the brief.
+
+To try your own document, choose a text-based PDF (up to 25 MB), ask a factual question in English, then open the original page from the citation. Imported documents become the active collection. Files and questions stay in the browser tab. The first question downloads about 38 MB of model and runtime assets. A current browser with WebAssembly SIMD support is required. Image-only scans need OCR first.
 
 | Edition | How it answers | Documents |
 | --- | --- | --- |
-| **Public reading desk** | Ranks passages by shared words, weighting uncommon terms more heavily. Shows the original text. | Three sample handbooks and text files you select. Imports stay in browser memory and clear on reload. |
+| **Public reading desk** | Shortlists up to six passages, runs an English MobileBERT question-answering model in a browser worker, and quotes a supported text span with its source. The reader can report that it found no answer. | Text-based PDFs, TXT/Markdown files and sample documents. PDF results include the filename, physical page number, highlighted excerpt and link into the original PDF. |
 | **Local AI** | Sentence Transformers embeds the question, FAISS finds passages, and Ollama generates an answer from that context. The API returns the answer and the retrieved passages. | Text-based PDFs, DOCX and UTF-8 TXT files indexed on your machine. |
 
 ### Running the local AI

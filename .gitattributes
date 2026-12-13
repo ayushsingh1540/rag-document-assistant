@@ -1,0 +1,2 @@
+docs/vendor/** -text -diff linguist-vendored
+*.pdf binary
