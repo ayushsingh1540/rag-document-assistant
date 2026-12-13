@@ -1,51 +1,44 @@
-import streamlit as st
 import requests
+import streamlit as st
 
-API_URL = "http://127.0.0.1:8000/ask"
+API = "http://127.0.0.1:8000"
+st.set_page_config(page_title="Folio · Document Assistant", page_icon="♠")
 
-st.set_page_config(page_title="RAG Assistant", page_icon="🤖")
+with st.sidebar:
+    st.header("♠ Folio")
+    st.caption("Local document assistant")
+    st.link_button("Open the reading desk ↗", f"{API}/desk/")
+    if st.button("Clear conversation"):
+        st.session_state.messages = []
 
-st.title("📄 Enterprise RAG Document Assistant")
+st.title("Ask the library.")
+st.write("Ask your indexed documents a question, then open a passage to check the answer.")
+messages = st.session_state.setdefault("messages", [])
 
-# Initialize chat history
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
-# Display previous messages
-for msg in st.session_state.messages:
-    if msg["role"] == "user":
-        with st.chat_message("user"):
-            st.markdown(msg["content"])
-    else:
-        with st.chat_message("assistant"):
-            st.markdown(msg["content"])
+def render(message):
+    with st.chat_message(message["role"]):
+        st.write(message["content"])
+        for source in message.get("sources", []):
+            with st.expander(f"{source['doc_id']} · Passage {source['chunk_id'] + 1}"):
+                st.text(source["text"])
 
-# Chat input
-question = st.chat_input("Ask a question about your documents...")
 
-if question:
+for message in messages:
+    render(message)
 
-    # Display user message
-    st.session_state.messages.append({"role": "user", "content": question})
-    with st.chat_message("user"):
-        st.markdown(question)
-
+question = st.chat_input("What would you like to find?")
+if question and question.strip():
+    user_message = {"role": "user", "content": question}
+    messages.append(user_message)
+    render(user_message)
     try:
-        response = requests.post(
-            API_URL,
-            json={"question": question}
-        )
-
-        if response.status_code == 200:
-            answer = response.json()["answer"]
-        else:
-            answer = f"API Error: {response.text}"
-
-    except Exception as e:
-        answer = f"Connection error: {e}"
-
-    # Display assistant response
-    with st.chat_message("assistant"):
-        st.markdown(answer)
-
-    st.session_state.messages.append({"role": "assistant", "content": answer})
+        with st.spinner("Reading the indexed passages…"):
+            response = requests.post(f"{API}/ask", json={"question": question}, timeout=(5, 180))
+            response.raise_for_status()
+            result = response.json()
+        answer = {"role": "assistant", "content": result["answer"], "sources": result.get("sources", [])}
+        messages.append(answer)
+        render(answer)
+    except (requests.RequestException, ValueError, KeyError):
+        st.error("The local assistant could not answer. Check that FastAPI and Ollama are running, then ask again.")

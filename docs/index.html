@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-engine="browser">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173c34">
+  <meta name="description" content="Folio by Ayush Singh. Ask a document collection a question, inspect the passages, and follow each answer back to its source.">
+  <title>Folio — AI Document Assistant</title>
+  <link rel="stylesheet" href="./folio.css"><script defer src="./folio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#question">Skip to question</a>
+  <header><div class="frame bar"><a class="brand" href="./" aria-label="Folio home"><span aria-hidden="true">♠</span> Folio<span class="dot">.</span></a><span class="product">Document assistant</span><nav aria-label="Project links"><a href="https://ayushsingh1540.github.io/">Ayush’s portfolio ↗</a><a href="https://github.com/ayushsingh1540/rag-document-assistant">GitHub ↗</a></nav></div></header>
+  <main class="frame">
+    <section class="mast">
+      <div><p class="eyebrow">The reading desk</p><h1>Ask the <em>library.</em></h1><p id="intro">Find a passage across the sample collection, or bring a text file of your own.</p></div>
+      <div class="shelf" aria-hidden="true"><div class="book sage">Field notes</div><div class="book tan">Reference</div><div class="book clay">Folio <i>♠</i></div><div class="book light">Index</div></div>
+    </section>
+    <div class="desk">
+      <aside aria-labelledby="library-title"><p class="eyebrow">Collection</p><h2 id="library-title">Your library</h2><p id="library-caption">Choose which documents to search.</p>
+        <div id="library"></div>
+        <div id="import-area"><label class="upload" for="files">＋ Add text files<input id="files" type="file" accept=".txt,.md,text/plain,text/markdown" multiple></label>
+        <small>TXT or Markdown · up to 1 MB each<br>Files stay in this tab.</small></div><p id="file-status" role="status"></p>
+      </aside>
+      <section class="workspace" aria-labelledby="ask-title"><div class="work-top"><p class="eyebrow">Research desk</p><span id="mode">Browser passage search</span></div><h2 id="ask-title">What would you like to find?</h2>
+        <form id="ask"><label class="sr" for="question">Your question</label><textarea id="question" rows="2" maxlength="1500" required placeholder="Ask a question about the collection…"></textarea><div class="form-bottom"><span id="scope"></span><button id="submit" type="submit">Search library <span aria-hidden="true">↗</span></button></div></form>
+        <div id="suggestions" aria-label="Example questions"></div><p id="progress" role="status"></p>
+        <section id="answer" hidden tabindex="-1" aria-labelledby="answer-title"><p class="eyebrow" id="result-label"></p><h3 id="answer-title"></h3><p id="response"></p><div id="sources"></div></section>
+        <div id="initial"><span aria-hidden="true">❧</span><p>Your passages will appear here with their source and location.</p></div>
+      </section>
+    </div>
+  </main>
+  <footer class="frame"><span>Folio · Built by Ayush Singh</span><a href="https://github.com/ayushsingh1540/rag-document-assistant#running-the-local-ai">Run the local AI ↗</a></footer>
+  <noscript>Enable JavaScript to search this collection.</noscript>
+</body></html>

@@ -74,6 +74,9 @@ class VectorStore:
         faiss.write_index(self.index, self.index_path)
 
     def search(self, query_vector, top_k=5):
+        return [source["text"] for source in self.search_sources(query_vector, top_k)]
+
+    def search_sources(self, query_vector, top_k=5):
 
         if self.index is None or self.index.ntotal == 0:
             return []
@@ -90,11 +93,11 @@ class VectorStore:
                 continue
 
             row = self.conn.execute(
-                "SELECT text FROM chunks LIMIT 1 OFFSET ?",
+                "SELECT doc_id, chunk_id, text FROM chunks ORDER BY id LIMIT 1 OFFSET ?",
                 (int(idx),)
             ).fetchone()
 
             if row:
-                results.append(row[0])
+                results.append({"doc_id": row[0], "chunk_id": row[1], "text": row[2]})
 
         return results
